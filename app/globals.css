@@ -1,5 +1,47 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&display=swap')
+layer(base);
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/typography';
+
+/* lofi is the default theme; black stays available through data-theme="black",
+   as it was under daisyUI 4. */
+@plugin 'daisyui' {
+  themes: lofi --default, black;
+}
+
+@theme {
+  --font-serif: 'DM Serif Text', serif;
+
+  --color-tolopea: #19003d;
+  --color-tolopea-50: #6400f5;
+  --color-tolopea-100: #5c00e0;
+  --color-tolopea-200: #4b00b7;
+  --color-tolopea-300: #3a008f;
+  --color-tolopea-400: #2a0066;
+  --color-tolopea-500: #19003d;
+  --color-tolopea-600: #020005;
+  --color-tolopea-700: #000000;
+  --color-tolopea-800: #000000;
+  --color-tolopea-900: #000000;
+  --color-tolopea-950: #000000;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
